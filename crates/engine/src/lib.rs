@@ -1,6 +1,15 @@
-//! `bquant-engine`：[M4] Backtest / Shadow / Testnet / Live 统一事件驱动执行引擎。
+//! `bquant-engine`：[M1/M4] M1 公开行情录制与双回放校验串联，以及 Backtest / Shadow / Testnet / Live 统一事件驱动执行引擎。
+
+pub mod market_recorder;
 
 use bquant_core::ExecutionMode;
+
+pub use market_recorder::{
+    CliParseOutcome, DEFAULT_DEPTH_LIMIT, DEFAULT_DURATION_SECS, DEFAULT_SYMBOL,
+    DualReplayVerification, LiveOrderBookSnapshot, MarketEnvironment, MarketRecorderConfig,
+    MarketRecordingReport, ProxyMode, RecordedEventCounts, RecorderError, record_and_verify,
+    verify_dual_replay,
+};
 
 /// 校验启动模式与实盘保险开关，防止误触真实资金下单。
 pub fn verify_launch_guard(mode: ExecutionMode, live_armed: bool) -> Result<(), &'static str> {

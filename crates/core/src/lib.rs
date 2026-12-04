@@ -9,8 +9,8 @@ pub mod types;
 pub use artifact::{ARTIFACT_SCHEMA_VERSION, ArtifactManifest, GoldenVector, GoldenVectorSet};
 pub use error::CoreError;
 pub use event::{
-    AggTradeEvent, BookLevel, BookTickerEvent, DepthDeltaEvent, LatencyTrace, MarkPriceEvent,
-    MarketEvent,
+    AggTradeEvent, BookLevel, BookTickerEvent, DepthDeltaEvent, DepthSnapshotEvent,
+    FeedStatusEvent, FeedStatusKind, LatencyTrace, MarkPriceEvent, MarketEvent,
 };
 pub use instrument::{InstrumentSpec, QuantizedOrder};
 pub use types::{

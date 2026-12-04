@@ -32,7 +32,7 @@ secrets/
 # 原始行情录制、日志与本地大体积模型工件
 data/
 logs/
-wal/
+/wal/
 artifacts/models/*
 !artifacts/models/.gitkeep
 *.onnx

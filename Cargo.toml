@@ -48,6 +48,17 @@ serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 thiserror = "2.0"
 proptest = "1.6"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "io-util", "fs", "signal"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots", "url"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "gzip", "socks", "system-proxy"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+futures-util = "0.3"
+bytes = "1"
+crc32fast = "1.4"
+sha2 = "0.10"
+tracing = "0.1"
+url = "2.5"
+criterion = "0.5"
 
 [profile.release]
 # 实盘热路径极致优化：全量 LTO + 单代码生成单元 + 异常立即终止；保留符号表便于性能剖析

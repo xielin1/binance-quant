@@ -17,3 +17,11 @@ bquant-market-data.workspace = true
 bquant-oms.workspace = true
 bquant-risk.workspace = true
 bquant-strategy.workspace = true
+rust_decimal.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+futures-util.workspace = true
+tokio-tungstenite.workspace = true

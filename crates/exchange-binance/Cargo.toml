@@ -10,3 +10,22 @@ workspace = true
 
 [dependencies]
 bquant-core.workspace = true
+futures-util.workspace = true
+reqwest.workspace = true
+rust_decimal.workspace = true
+rustls.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+tracing.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+bytes.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "parser_bench"
+harness = false
