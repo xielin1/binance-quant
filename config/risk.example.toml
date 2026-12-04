@@ -1,0 +1,26 @@
+# Pre-Trade 与 Kill-Switch 硬风控配置模板（所有限额均不可被策略绕过）
+# 复制为 config/risk.toml 后根据实盘资金规模调整
+
+[account]
+# 仅允许使用全仓/逐仓显式配置与最大杠杆上限
+max_leverage = 2
+# 日内最大已实现+未实现回撤比例（0.02 = 2%），触发即 Kill Switch 全撤停机
+max_daily_drawdown_ratio = "0.02"
+# 连续异常拒单次数上限，超过立即熔断
+max_consecutive_rejects = 5
+
+[order_limits]
+# 单笔最大名义价值（USDT）
+max_order_notional_usdt = "200"
+# 单标的最大绝对持仓名义价值（USDT）
+max_symbol_position_notional_usdt = "500"
+# 组合总敞口上限（USDT）
+max_gross_exposure_usdt = "1000"
+# 价格笼子：限价单相对盘口中间价最大偏离基点（bps，50 bps = 0.50%）
+fat_finger_collar_bps = "50"
+
+[exchange_protection]
+# 永续合约 Dead Man's Switch 心跳倒计时（毫秒，断连后自动全撤挂单）
+countdown_cancel_all_ms = 5000
+# Rate Limit 安全水位：达到交易所配额 75% 时主动限流，禁止触碰 429/418
+rate_limit_soft_cap_ratio = "0.75"

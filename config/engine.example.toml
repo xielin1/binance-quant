@@ -1,0 +1,31 @@
+# 引擎运行配置模板（默认安全模式：Shadow 影子盘，严禁发真单）
+# 复制为 config/engine.toml 后按需调整
+
+[engine]
+mode = "shadow"
+# 主关注标的（USDT-M 永续合约）
+symbols = ["BTCUSDT", "ETHUSDT"]
+# 本地事件日志（WAL）输出目录，用于 100% 确定性复现
+wal_dir = "./wal"
+# 模型工件根目录（可挂载或同步自 Google Drive）
+artifacts_dir = "./artifacts"
+
+[market_data]
+# Binance USDT-M 实盘与测试网地址（仅占位声明，M1 实现具体接入）
+fstream_ws_url = "wss://fstream.binance.com"
+fapi_rest_url = "https://fapi.binance.com"
+ws_fapi_url = "wss://ws-fapi.binance.com/ws-fapi/v1"
+# 订单簿深度更新周期（毫秒）
+depth_update_ms = 100
+# 盘口陈旧阈值：超过该时间未收到有效行情则冻结新单
+stale_book_timeout_ms = 500
+# 本地与服务器时钟偏移上限（毫秒）
+max_clock_skew_ms = 250
+
+[model]
+model_id = "usdtm_microstructure_alpha"
+version = "v0.0.0"
+# 推理单次超时上限（微秒），超时即拦截不发单
+max_inference_latency_us = 2000
+# Golden Parity 校验最大允许误差
+golden_max_abs_error = 1e-6

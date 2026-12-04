@@ -1,0 +1,58 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/market-data",
+    "crates/features",
+    "crates/inference",
+    "crates/strategy",
+    "crates/risk",
+    "crates/oms",
+    "crates/exchange-binance",
+    "crates/engine",
+]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.94.1"
+version = "0.1.0"
+license = "PROPRIETARY"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+float_cmp = "deny"
+
+[workspace.dependencies]
+bquant-core = { path = "crates/core" }
+bquant-market-data = { path = "crates/market-data" }
+bquant-features = { path = "crates/features" }
+bquant-inference = { path = "crates/inference" }
+bquant-strategy = { path = "crates/strategy" }
+bquant-risk = { path = "crates/risk" }
+bquant-oms = { path = "crates/oms" }
+bquant-exchange-binance = { path = "crates/exchange-binance" }
+rust_decimal = { version = "1.37", features = ["serde-str"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+proptest = "1.6"
+
+[profile.release]
+# 实盘热路径极致优化：全量 LTO + 单代码生成单元 + 异常立即终止；保留符号表便于性能剖析
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = false

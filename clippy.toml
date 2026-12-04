@@ -1,0 +1,3 @@
+# 仅允许测试代码中按需使用 unwrap/expect，生产路径全部由 workspace lints 强拦截
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true

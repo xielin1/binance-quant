@@ -1,0 +1,19 @@
+[package]
+name = "bquant-engine"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bquant-core.workspace = true
+bquant-exchange-binance.workspace = true
+bquant-features.workspace = true
+bquant-inference.workspace = true
+bquant-market-data.workspace = true
+bquant-oms.workspace = true
+bquant-risk.workspace = true
+bquant-strategy.workspace = true

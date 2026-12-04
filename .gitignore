@@ -1,0 +1,47 @@
+# Rust
+/target/
+**/*.rs.bk
+*.profraw
+*.profdata
+
+# Python / uv
+.venv/
+**/.venv/
+__pycache__/
+**/*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.so
+*.dylib
+*.pyd
+
+# 密钥与本地运行配置（严禁提交）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+config/*.toml
+!config/*.example.toml
+secrets/
+
+# 原始行情录制、日志与本地大体积模型工件
+data/
+logs/
+wal/
+artifacts/models/*
+!artifacts/models/.gitkeep
+*.onnx
+*.parquet
+*.arrow
+
+# 编辑器与系统杂项
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
